@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новостной Портал</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a1a2e;
+            --secondary-color: #16213e;
+            --accent-color: #e94560;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-size: 28px;
+            font-weight: 700;
+            color: white !important;
+            letter-spacing: 1px;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+        }
+
+        .hero-section h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .hero-section p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .news-card-link {
+            display: block;
+            height: 100%;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .news-card {
+            background: white;
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-card-link:hover .news-card,
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .news-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .news-card-body {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .news-category {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            width: fit-content;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .news-card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            line-height: 1.4;
+            flex-grow: 1;
+        }
+
+        .news-card-description {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            font-size: 13px;
+            color: #999;
+        }
+
+        .news-author {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .news-author-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-color), #ff6b8a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .news-date {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .featured-news {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .featured-news-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            align-items: center;
+        }
+
+        .featured-news-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .featured-news-content {
+            padding: 40px;
+        }
+
+        .featured-news-content .news-category {
+            margin-bottom: 20px;
+        }
+
+        .featured-news-content h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .featured-news-content p {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .read-more-btn {
+            background: linear-gradient(135deg, var(--accent-color), #ff6b8a);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .read-more-btn:hover {
+            transform: translateX(5px);
+            box-shadow: 0 6px 20px rgba(233, 69, 96, 0.3);
+            color: white;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), #ff6b8a);
+            border-radius: 2px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state h3 {
+            font-size: 24px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 30px 0;
+            margin-top: 60px;
+            border-top: 3px solid var(--accent-color);
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .featured-news-container {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-news-image {
+                height: 250px;
+            }
+
+            .featured-news-content {
+                padding: 20px;
+            }
+
+            .featured-news-content h2 {
+                font-size: 22px;
+            }
+
+            .hero-section h1 {
+                font-size: 32px;
+            }
+
+            .news-card-title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">📰 NEWS PORTAL</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="/">Asosiy</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#news">Yangiliklar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Aloqada bo'lish</a></li>
+                    
+                    
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-danger" href="{% url 'register' %}" style="border-radius: 20px;">Ro'yxatdan o'tish</a>
+                    </li>
+</ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1>Eng songi yangiliklar</h1>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container py-5">
+        {% block content %}
+        {% if news %}
+            <!-- Featured News (First Article) -->
+            {% with first_news=news.0 %}
+            <div class="featured-news">
+                <div class="featured-news-container">
+                    <div>
+                        {% if first_news.image %}
+                            <img src="{{ first_news.image.url }}" alt="{{ first_news.title }}" class="featured-news-image">
+                        {% else %}
+                            <div class="featured-news-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 48px;">
+                                📰
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="featured-news-content">
+                        <a class="news-card-link" href="{% url 'news_detail' first_news.pk %}">
+                        {% if first_news.category %}
+                            <span class="news-category">{{ first_news.category.name }}</span>
+                        {% endif %}
+                        <h2>{{ first_news.title }}</h2>
+                        <p>{{ first_news.description }}</p>
+                        <div class="news-meta" style="border-top: none; padding-top: 0;">
+                            <div class="news-author">
+                                <div class="news-author-avatar">
+                                    {% if first_news.author %}{{ first_news.author.first_name|first|upper }}{% else %}A{% endif %}
+                                </div>
+                                <span>{% if first_news.author %}{{ first_news.author.get_full_name|default:first_news.author.username }}{% else %}Автор{% endif %}</span>
+                            </div>
+                            <span class="news-date">{{ first_news.created_at|date:"d.m.Y H:i" }}</span>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endwith %}
+
+            <!-- News Grid -->
+            <div class="mt-5">
+                <h2 class="section-title">Все новости</h2>
+                <div class="row g-4">
+                    {% for article in news|slice:"1:" %}
+                    <div class="col-lg-4 col-md-6">
+                        <a class="news-card-link" href="{% url 'news_detail' article.pk %}">
+                        <div class="news-card">
+                            {% if article.image %}
+                                <img src="{{ article.image.url }}" alt="{{ article.title }}">
+                            {% else %}
+                                <div style="width: 100%; height: 250px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 64px;">
+                                    📰
+                                </div>
+                            {% endif %}
+                            <div class="news-card-body">
+                                {% if article.category %}
+                                    <span class="news-category">{{ article.category.name }}</span>
+                                {% endif %}
+                                <h3 class="news-card-title">{{ article.title }}</h3>
+                                <p class="news-card-description">{{ article.description }}</p>
+                                <div class="news-meta">
+                                    <div class="news-author">
+                                        <div class="news-author-avatar">
+                                            {% if article.author %}{{ article.author.first_name|first|upper }}{% else %}A{% endif %}
+                                        </div>
+                                        <span>{% if article.author %}{{ article.author.get_full_name|default:article.author.username }}{% else %}Автор{% endif %}</span>
+                                    </div>
+                                    <span class="news-date">{{ article.created_at|date:"d.m.Y" }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h3>Нет новостей</h3>
+                <p>К сожалению, в настоящее время нет доступных новостей. Пожалуйста, попробуйте позже.</p>
+            </div>
+        {% endif %}
+        {% endblock content %}
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container py-4">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>О портале</h5>
+                    <p>Ваш источник самых важных и актуальных новостей</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Категории</h5>
+                    <ul class="list-unstyled">
+                        {% for article in news|dictsort:"category" %}
+                            {% if article.category %}
+                                <li><a href="#" style="color: #ccc; text-decoration: none;">{{ article.category.name }}</a></li>
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Контакты</h5>
+                    <p>Email: https://kun.uz/</p>
+                </div>
+            </div>
+            <hr class="bg-secondary">
+            <div class="text-center">
+                <p>&copy ;2026 News Portal. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
