@@ -1,0 +1,38 @@
+{% extends 'home.html' %} {# Yoki loyihangizdagi asosiy base.html faylingiz nomi #}
+
+{% block content %}
+<div class="container mt-5" style="color: #fff; background-color: #1a1e29; padding: 30px; border-radius: 8px;">
+    <div class="d-flex justify-content-between align-items-center mb-4" style="display: flex; justify-content: space-between; align-items: center;">
+        <h2>Mening Boshqaruv Panelim (Dashboard)</h2>
+        <a href="{% url 'dashboard_add_news' %}" style="background-color: #28a745; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; font-weight: bold;">+ Yangi maqola qo'shish</a>
+    </div>
+
+    <table style="width: 100%; border-collapse: collapse; margin-top: 20px; color: white;">
+        <thead>
+            <tr style="background-color: #2c3242; text-align: left;">
+                <th style="padding: 12px; border: 1px solid #3d465c;">Sarlavha</th>
+                <th style="padding: 12px; border: 1px solid #3d465c;">Sana</th>
+                <th style="padding: 12px; border: 1px solid #3d465c;">Amallar</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for news in news_list %}
+            <tr style="border-bottom: 1px solid #3d465c;">
+                <td style="padding: 12px;">{{ news.title }}</td>
+                <td style="padding: 12px;">{{ news.created_at|date:"d.m.Y H:i" }}</td>
+                <td style="padding: 12px;">
+                    <form action="{% url 'dashboard_delete_news' news.pk %}" method="POST" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" style="background-color: #dc3545; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;" onclick="return confirm('Haqiqatan ham o‘chirmoqchimisiz?')">O'chirish</button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" style="padding: 20px; text-align: center; color: #aaa;">Sizda hali maqolalar yo'q.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

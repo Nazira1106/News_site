@@ -1,0 +1,63 @@
+{% extends "home.html" %}
+
+{% block content %}
+    <section class="mb-5">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4">
+            <div>
+                <h2 class="section-title">Результаты поиска</h2>
+                {% if query %}
+                    <p class="text-muted">Найдено {{ results|length }} статей по запросу «{{ query }}».</p>
+                {% else %}
+                    <p class="text-muted">Введите поисковый запрос в строку выше.</p>
+                {% endif %}
+            </div>
+            <a href="{% url 'home' %}" class="btn btn-outline-secondary">Вернуться на главную</a>
+        </div>
+    </section>
+
+    {% if query and results %}
+        <div class="row g-4">
+            {% for article in results %}
+                <div class="col-lg-4 col-md-6">
+                    <a class="news-card-link" href="{% url 'news_detail' article.slug %}">
+                        <div class="news-card">
+                            {% if article.image %}
+                                <img src="{{ article.image.url }}" alt="{{ article.title }}">
+                            {% else %}
+                                <div style="width: 100%; height: 250px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 56px;">
+                                    📰
+                                </div>
+                            {% endif %}
+                            <div class="news-card-body">
+                                {% if article.category %}
+                                    <span class="news-category">{{ article.category.name }}</span>
+                                {% endif %}
+                                <h3 class="news-card-title">{{ article.title }}</h3>
+                                <p class="news-card-description">{{ article.description }}</p>
+                                <div class="news-meta">
+                                    <div class="news-author">
+                                        <div class="news-author-avatar">
+                                            {% if article.author %}{{ article.author.first_name|first|upper }}{% else %}A{% endif %}
+                                        </div>
+                                        <span>{% if article.author %}{{ article.author.get_full_name|default:article.author.username }}{% else %}Автор{% endif %}</span>
+                                    </div>
+                                    <span class="news-date">{{ article.created_at|date:"d.m.Y" }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% elif query %}
+        <div class="empty-state">
+            <h3>Ничего не найдено</h3>
+            <p>Попробуйте изменить запрос или проверить правильность написания.</p>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>Поиск</h3>
+            <p>Введите ключевые слова в строку поиска в навбаре.</p>
+        </div>
+    {% endif %}
+{% endblock content %}
